@@ -1,0 +1,1134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mechatronics Engineering | Major Welcome</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   GENERAL SETTINGS
+========================= */
+
+:root {
+    --navy: #101d2b;
+    --navy-light: #1b3042;
+    --cyan: #80d8e8;
+    --silver: #c4d0d9;
+    --paper: #f2eee4;
+    --ink: #263644;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(ellipse at 50% 30%, #243d50 0%, transparent 65%),
+        linear-gradient(145deg, #0c1723, #172a3b 55%, #0c1723);
+
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+}
+
+
+/* =========================
+   BACKGROUND EFFECTS
+========================= */
+
+.grid-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .13;
+
+    background-image:
+        linear-gradient(rgba(128,216,232,.2) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(128,216,232,.2) 1px, transparent 1px);
+
+    background-size: 55px 55px;
+
+    mask-image: linear-gradient(
+        to bottom,
+        black,
+        transparent 90%
+    );
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.circuit {
+    position: fixed;
+    width: 180px;
+    height: 180px;
+    border: 1px solid rgba(128,216,232,.15);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.circuit::before,
+.circuit::after {
+    content: "";
+    position: absolute;
+    background: rgba(128,216,232,.2);
+}
+
+.circuit::before {
+    width: 1px;
+    height: 100%;
+    left: 50%;
+}
+
+.circuit::after {
+    height: 1px;
+    width: 100%;
+    top: 50%;
+}
+
+.circuit.one {
+    top: 15%;
+    left: -100px;
+}
+
+.circuit.two {
+    bottom: 8%;
+    right: -100px;
+}
+
+
+/* =========================
+   MAIN LAYOUT
+========================= */
+
+main {
+    position: relative;
+    z-index: 1;
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 35px 20px 25px;
+}
+
+
+/* =========================
+   UNIVERSITY HEADER
+========================= */
+
+.university-header {
+    width: min(900px, 100%);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+    padding-bottom: 18px;
+
+    border-bottom: 1px solid rgba(196,208,217,.2);
+}
+
+.university-logo {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.university-name {
+    text-align: center;
+    flex: 1;
+}
+
+.university-name h2 {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #dce5eb;
+}
+
+.university-name p {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--cyan);
+    margin-top: 7px;
+}
+
+
+/* =========================
+   INTRODUCTION
+========================= */
+
+.intro {
+    text-align: center;
+    margin: 65px 0 35px;
+}
+
+.eyebrow {
+    font-family: 'DM Mono', monospace;
+    color: var(--cyan);
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.intro h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 58px);
+    font-weight: 500;
+    line-height: 1.15;
+}
+
+.intro h1 span {
+    color: var(--cyan);
+    font-style: italic;
+}
+
+.intro p {
+    color: #b7c4ce;
+    font-size: 14px;
+    margin-top: 17px;
+    letter-spacing: .5px;
+}
+
+
+/* =========================
+   ENVELOPE
+========================= */
+
+.envelope-area {
+    width: min(430px, 90vw);
+    height: 270px;
+    position: relative;
+    margin: 20px auto 0;
+    perspective: 1000px;
+}
+
+.envelope {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    transition: transform .5s ease;
+}
+
+.envelope:hover {
+    transform: translateY(-5px);
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #aab9c4;
+    border-radius: 5px;
+
+    box-shadow: 0 20px 60px rgba(0,0,0,.35);
+}
+
+
+/* LETTER INSIDE ENVELOPE */
+
+.letter {
+    position: absolute;
+
+    width: 90%;
+    height: 235px;
+
+    left: 5%;
+    bottom: 15px;
+
+    background: var(--paper);
+    color: var(--ink);
+
+    border-radius: 3px;
+    padding: 28px 25px;
+
+    text-align: center;
+
+    transition:
+        transform 1s ease,
+        opacity .7s ease;
+
+    z-index: 2;
+    opacity: 0;
+
+    box-shadow: 0 5px 25px rgba(0,0,0,.25);
+}
+
+.letter small {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #66818f;
+}
+
+.letter h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 500;
+    margin: 15px 0 8px;
+}
+
+.letter p {
+    font-size: 11px;
+    line-height: 1.6;
+    color: #62717a;
+}
+
+
+/* ENVELOPE FRONT */
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        145deg,
+        #d6dce0,
+        #9aaab6
+    );
+
+    clip-path: polygon(
+        0 0,
+        50% 58%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+
+    border-radius: 5px;
+    z-index: 3;
+}
+
+
+/* ENVELOPE FLAP */
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        145deg,
+        #e0e5e8,
+        #b4c1ca
+    );
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 60%
+    );
+
+    transform-origin: top;
+    transition: transform .8s ease;
+    z-index: 4;
+}
+
+
+/* ENVELOPE SEAL */
+
+.seal {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        145deg,
+        #a9dce5,
+        #5c9eae
+    );
+
+    border: 2px solid rgba(255,255,255,.5);
+
+    color: #102536;
+
+    display: grid;
+    place-items: center;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+
+    z-index: 5;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,.2);
+
+    transition: opacity .3s ease;
+}
+
+
+/* ENVELOPE OPEN ANIMATION */
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .seal {
+    opacity: 0;
+}
+
+.envelope.open .letter {
+    transform: translateY(-155px);
+    opacity: 1;
+    transition-delay: .5s;
+}
+
+.envelope.open {
+    pointer-events: none;
+}
+
+
+/* CLICK INSTRUCTION */
+
+.click-hint {
+    text-align: center;
+
+    font-family: 'DM Mono', monospace;
+    color: #a9bac7;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    margin-top: 22px;
+
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        opacity: .45;
+    }
+}
+
+
+/* =========================
+   FULL INVITATION
+========================= */
+
+.full-invitation {
+    position: fixed;
+    inset: 0;
+
+    z-index: 10;
+
+    background: rgba(7,17,27,.96);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: .6s ease;
+    overflow-y: auto;
+}
+
+.full-invitation.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* INVITATION CARD */
+
+.invitation-card {
+    width: min(560px, 100%);
+
+    background: var(--paper);
+    color: var(--ink);
+
+    padding: 55px 35px;
+
+    text-align: center;
+
+    border: 1px solid #c7c1b5;
+    outline: 1px solid rgba(242,238,228,.25);
+    outline-offset: 8px;
+
+    position: relative;
+    margin: 25px 0;
+
+    overflow: hidden;
+    isolation: isolate;
+}
+
+
+/* CAMPUS BACKGROUND IMAGE */
+
+.campus-background {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 160px;
+
+    background-image: url("images/ytu-campus.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    opacity: 0.18;
+
+    z-index: -1;
+
+    mask-image: linear-gradient(
+        to bottom,
+        black 45%,
+        transparent 100%
+    );
+}
+
+
+/* CARD CORNER DECORATIONS */
+
+.invitation-card::before,
+.invitation-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 35px;
+    height: 35px;
+
+    border-color: #8ba6b2;
+    border-style: solid;
+
+    pointer-events: none;
+    z-index: 2;
+}
+
+.invitation-card::before {
+    top: 13px;
+    left: 13px;
+
+    border-width: 1px 0 0 1px;
+}
+
+.invitation-card::after {
+    bottom: 13px;
+    right: 13px;
+
+    border-width: 0 1px 1px 0;
+}
+
+
+/* INVITATION TEXT */
+
+.invitation-card .eyebrow {
+    color: #648b9a;
+    margin-bottom: 20px;
+}
+
+.invitation-card h2 {
+    font-family: 'Playfair Display', serif;
+
+    font-size: clamp(32px, 6vw, 45px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.invitation-card h2 span {
+    color: #648b9a;
+    font-style: italic;
+}
+
+.invitation-message {
+    max-width: 380px;
+
+    margin: 22px auto;
+
+    font-size: 14px;
+    line-height: 1.9;
+
+    color: #5e6d76;
+}
+
+
+/* EVENT DETAILS */
+
+.event-details {
+    border-top: 1px solid #c9c5bb;
+    border-bottom: 1px solid #c9c5bb;
+
+    margin: 30px 0;
+    padding: 22px 0;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.detail-label {
+    font-family: 'DM Mono', monospace;
+
+    color: #78909b;
+
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    margin-bottom: 8px;
+}
+
+.detail-value {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.venue {
+    grid-column: 1 / -1;
+}
+
+
+/* SIGNATURE */
+
+.signature {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+
+    color: #648b9a;
+    font-size: 18px;
+
+    margin-top: 25px;
+}
+
+
+/* BACK BUTTON */
+
+.back-button {
+    margin-top: 30px;
+
+    padding: 12px 25px;
+
+    border: 1px solid #78909b;
+    background: transparent;
+
+    color: #435b69;
+
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+    transition: .3s;
+}
+
+.back-button:hover {
+    background: #dce4e5;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    margin-top: auto;
+    padding-top: 60px;
+
+    text-align: center;
+
+    color: #8295a3;
+
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 600px) {
+
+    main {
+        padding-top: 25px;
+    }
+
+    .university-header {
+        gap: 10px;
+    }
+
+    .university-logo {
+        width: 48px;
+        height: 48px;
+    }
+
+    .university-name h2 {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .university-name p {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .intro {
+        margin-top: 55px;
+    }
+
+    .envelope-area {
+        height: 230px;
+    }
+
+    .letter {
+        height: 205px;
+        padding: 23px 15px;
+    }
+
+    .invitation-card {
+        padding: 45px 20px;
+    }
+
+    .event-details {
+        gap: 18px 10px;
+    }
+}
+
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- BACKGROUND ELEMENTS -->
+
+<div class="grid-bg"></div>
+
+<div class="circuit one"></div>
+<div class="circuit two"></div>
+
+<canvas id="particles"></canvas>
+
+
+<!-- MAIN WEBSITE -->
+
+<main>
+
+
+    <!-- UNIVERSITY HEADER -->
+
+    <header class="university-header">
+
+        <img
+            src="images/school logo.webp"
+            alt="YTU Logo"
+            class="university-logo"
+        >
+
+        <div class="university-name">
+
+            <h2>YANGON TECHNOLOGICAL UNIVERSITY</h2>
+
+            <p>MECHATRONICS ENGINEERING</p>
+
+        </div>
+
+        <img
+            src="images/majorlogo.jpg"
+            alt="Mechatronics Major Logo"
+            class="university-logo"
+        >
+
+    </header>
+
+
+    <!-- INTRODUCTION -->
+
+    <section class="intro">
+
+        <div class="eyebrow">
+            A NEW CHAPTER BEGINS
+        </div>
+
+        <h1>
+            You're <span>Invited.</span>
+        </h1>
+
+        <p>
+            One department. New connections. Countless possibilities.
+        </p>
+
+    </section>
+
+
+    <!-- ENVELOPE -->
+
+    <div class="envelope-area">
+
+        <div class="envelope" id="envelope">
+
+            <div class="envelope-back"></div>
+
+
+            <!-- SMALL LETTER -->
+
+            <div class="letter">
+
+                <small>AN INVITATION FOR YOU</small>
+
+                <h2>Let's Connect.</h2>
+
+                <p>
+                    There's something special waiting inside...
+                </p>
+
+            </div>
+
+
+            <div class="envelope-flap"></div>
+
+            <div class="envelope-front"></div>
+
+
+            <!-- SEAL -->
+
+            <div class="seal">
+                M
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="click-hint" id="hint">
+        CLICK THE ENVELOPE TO OPEN
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        YANGON TECHNOLOGICAL UNIVERSITY · MECHATRONICS
+    </footer>
+
+
+</main>
+
+
+
+<!-- =========================
+     FULL INVITATION LETTER
+========================= -->
+
+<div class="full-invitation" id="fullInvitation">
+
+    <div class="invitation-card">
+
+
+        <!-- CAMPUS BACKGROUND IMAGE -->
+
+        <div class="campus-background"></div>
+
+
+        <div class="eyebrow">
+            YOU ARE CORDIALLY INVITED TO
+        </div>
+
+
+        <h2>
+            THE MAJOR<br>
+            <span>WELCOME</span>
+        </h2>
+
+
+        <p class="invitation-message">
+
+            A new journey begins with new faces,
+            shared experiences, and endless possibilities.
+
+            Join us as we welcome the newest members
+            of our Mechatronics Engineering family.
+
+        </p>
+
+
+        <!-- EVENT DETAILS -->
+
+        <div class="event-details">
+
+
+            <div>
+
+                <div class="detail-label">
+                    DATE
+                </div>
+
+                <div class="detail-value">
+                    13.12.2026
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <div class="detail-label">
+                    TIME
+                </div>
+
+                <div class="detail-value">
+                    12:30 p.m
+                </div>
+
+            </div>
+
+
+            <div class="venue">
+
+                <div class="detail-label">
+                    VENUE
+                </div>
+
+                <div class="detail-value">
+                    HRD Building 5th floor
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <p class="invitation-message">
+            We look forward to seeing you there.
+        </p>
+
+
+        <div class="signature">
+
+            With warm regards,<br>
+            Mechatronics Engineering Students
+
+        </div>
+
+
+        <button class="back-button" id="backButton">
+            BACK TO ENVELOPE
+        </button>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+
+/* =========================
+   ENVELOPE INTERACTION
+========================= */
+
+const envelope = document.getElementById("envelope");
+
+const hint = document.getElementById("hint");
+
+const fullInvitation = document.getElementById("fullInvitation");
+
+const backButton = document.getElementById("backButton");
+
+let opened = false;
+
+
+envelope.addEventListener("click", () => {
+
+    if (opened) return;
+
+    opened = true;
+
+    envelope.classList.add("open");
+
+    hint.style.opacity = "0";
+
+
+    setTimeout(() => {
+
+        fullInvitation.classList.add("show");
+
+    }, 1700);
+
+});
+
+
+backButton.addEventListener("click", () => {
+
+    fullInvitation.classList.remove("show");
+
+
+    setTimeout(() => {
+
+        envelope.classList.remove("open");
+
+        hint.style.opacity = "1";
+
+        opened = false;
+
+    }, 600);
+
+});
+
+
+
+/* =========================
+   ANIMATED PARTICLES
+========================= */
+
+const canvas = document.getElementById("particles");
+
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+
+function resizeCanvas() {
+
+    canvas.width = window.innerWidth;
+
+    canvas.height = window.innerHeight;
+
+    particles = [];
+
+    const amount = Math.min(
+        55,
+        Math.floor(window.innerWidth / 20)
+    );
+
+
+    for (let i = 0; i < amount; i++) {
+
+        particles.push({
+
+            x: Math.random() * canvas.width,
+
+            y: Math.random() * canvas.height,
+
+            radius: Math.random() * 1.5 + .4,
+
+            speed: Math.random() * .25 + .08,
+
+            opacity: Math.random() * .5 + .15
+
+        });
+
+    }
+
+}
+
+
+
+function animateParticles() {
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+
+    particles.forEach(p => {
+
+        p.y -= p.speed;
+
+
+        if (p.y < -5) {
+
+            p.y = canvas.height + 5;
+
+            p.x = Math.random() * canvas.width;
+
+        }
+
+
+        ctx.beginPath();
+
+        ctx.arc(
+            p.x,
+            p.y,
+            p.radius,
+            0,
+            Math.PI * 2
+        );
+
+
+        ctx.fillStyle =
+            `rgba(128,216,232,${p.opacity})`;
+
+        ctx.fill();
+
+    });
+
+
+    requestAnimationFrame(animateParticles);
+
+}
+
+
+
+window.addEventListener("resize", resizeCanvas);
+
+
+resizeCanvas();
+
+animateParticles();
+
+
+</script>
+
+</body>
+
+</html>
